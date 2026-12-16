@@ -1,0 +1,119 @@
+{
+  "run_utc": "2026-12-16T10:15:09.811606+00:00",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "script_git_blob_sha1": "a8cb2a88d558faa685dd93cab57841d1fddf9da1",
+  "script_sha256": "9aec1fa8c6123f0e00061d715e4f3b56846b214dd4eb6208ea6a1aa2bd7c08e5",
+  "source": "https://github.com/48PEGASUS/site-audit-toolkit/blob/main/static_links.py",
+  "design": "Synthetic local fixture only; three baseline and three remediated repetitions; same 8 unique internal paths; no live site or external links.",
+  "observations": [
+    {
+      "stage": "baseline",
+      "trial": 1,
+      "outputs": {
+        "/assets/logo.svg": 200,
+        "/assets/missing.svg": 404,
+        "/contact.html": 200,
+        "/index.html": 200,
+        "/legacy.html": 404,
+        "/missing.html": 404,
+        "/services.html": 200,
+        "/soft404.html": 200
+      },
+      "external": {},
+      "stdout": "8 internal; 3 not 200 [('/assets/missing.svg', 404), ('/missing.html', 404), ('/legacy.html', 404)]\n0 external\n",
+      "passed": true
+    },
+    {
+      "stage": "baseline",
+      "trial": 2,
+      "outputs": {
+        "/assets/logo.svg": 200,
+        "/assets/missing.svg": 404,
+        "/contact.html": 200,
+        "/index.html": 200,
+        "/legacy.html": 404,
+        "/missing.html": 404,
+        "/services.html": 200,
+        "/soft404.html": 200
+      },
+      "external": {},
+      "stdout": "8 internal; 3 not 200 [('/assets/missing.svg', 404), ('/missing.html', 404), ('/legacy.html', 404)]\n0 external\n",
+      "passed": true
+    },
+    {
+      "stage": "baseline",
+      "trial": 3,
+      "outputs": {
+        "/assets/logo.svg": 200,
+        "/assets/missing.svg": 404,
+        "/contact.html": 200,
+        "/index.html": 200,
+        "/legacy.html": 404,
+        "/missing.html": 404,
+        "/services.html": 200,
+        "/soft404.html": 200
+      },
+      "external": {},
+      "stdout": "8 internal; 3 not 200 [('/legacy.html', 404), ('/missing.html', 404), ('/assets/missing.svg', 404)]\n0 external\n",
+      "passed": true
+    },
+    {
+      "stage": "remediated",
+      "trial": 1,
+      "outputs": {
+        "/assets/logo.svg": 200,
+        "/assets/missing.svg": 200,
+        "/contact.html": 200,
+        "/index.html": 200,
+        "/legacy.html": 200,
+        "/missing.html": 200,
+        "/services.html": 200,
+        "/soft404.html": 200
+      },
+      "external": {},
+      "stdout": "8 internal; 0 not 200 []\n0 external\n",
+      "passed": true
+    },
+    {
+      "stage": "remediated",
+      "trial": 2,
+      "outputs": {
+        "/assets/logo.svg": 200,
+        "/assets/missing.svg": 200,
+        "/contact.html": 200,
+        "/index.html": 200,
+        "/legacy.html": 200,
+        "/missing.html": 200,
+        "/services.html": 200,
+        "/soft404.html": 200
+      },
+      "external": {},
+      "stdout": "8 internal; 0 not 200 []\n0 external\n",
+      "passed": true
+    },
+    {
+      "stage": "remediated",
+      "trial": 3,
+      "outputs": {
+        "/assets/logo.svg": 200,
+        "/assets/missing.svg": 200,
+        "/contact.html": 200,
+        "/index.html": 200,
+        "/legacy.html": 200,
+        "/missing.html": 200,
+        "/services.html": 200,
+        "/soft404.html": 200
+      },
+      "external": {},
+      "stdout": "8 internal; 0 not 200 []\n0 external\n",
+      "passed": true
+    }
+  ],
+  "negative_control": {
+    "path": "/soft404.html",
+    "status": 200,
+    "body_contains_page_not_found": true,
+    "status_only_checker_detected": false
+  }
+}
